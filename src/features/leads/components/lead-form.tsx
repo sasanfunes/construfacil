@@ -145,7 +145,10 @@ export function LeadForm({
       </div>
 
       {generalError || hasFieldErrors ? (
-        <p role="alert" className="rounded-xl bg-destructive/10 p-4 font-bold text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl border border-destructive/20 bg-destructive-soft p-4 font-bold text-destructive"
+        >
           {generalError ?? t("errors.title")}
         </p>
       ) : null}
@@ -197,7 +200,7 @@ export function LeadForm({
           {CONTACT_CHANNELS.map((channel) => (
             <label
               key={channel}
-              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:checked]:border-brand has-[:checked]:bg-accent"
+              className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-4 font-semibold has-[:checked]:border-brand has-[:checked]:bg-accent"
             >
               <input
                 type="radio"
@@ -267,7 +270,7 @@ export function LeadForm({
             {TIME_SLOTS.map((slot) => (
               <label
                 key={slot}
-                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:checked]:border-brand has-[:checked]:bg-card"
+                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-4 font-semibold has-[:checked]:border-brand has-[:checked]:bg-card"
               >
                 <input
                   type="radio"

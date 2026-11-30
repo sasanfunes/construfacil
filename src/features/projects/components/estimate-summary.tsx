@@ -87,8 +87,11 @@ export function EstimateWarnings({ estimate }: { estimate: ProjectEstimate }) {
   return (
     <>
       {estimate.warnings.map((warning) => (
-        <p key={warning} className="flex gap-3 rounded-2xl bg-accent p-4">
-          <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+        <p
+          key={warning}
+          className="flex gap-3 rounded-xl border border-warning/20 bg-warning-soft p-4 text-warning"
+        >
+          <CircleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           {t(`summary.warnings.${warning}`)}
         </p>
       ))}

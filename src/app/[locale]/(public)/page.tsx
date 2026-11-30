@@ -14,9 +14,11 @@ import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
+import { BrandBlock } from "@/components/shared/brand-block";
 import { ExampleBadge } from "@/components/shared/example-badge";
 import { SectionTitle } from "@/components/shared/page-intro";
 import { whatsappHref } from "@/components/shared/whatsapp";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getCatalog } from "@/features/catalog/data/load";
 import { HouseIllustration, LotIllustration } from "@/features/catalog/components/illustrations";
@@ -63,22 +65,26 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: el 30 % azul noche, con una sola acción teja */}
-      <section className="on-brand bg-brand text-brand-foreground">
-        <div className="container-page flex flex-col gap-6 py-12 md:py-20">
-          <h1 className="max-w-3xl text-4xl md:text-6xl">{t("hero.title")}</h1>
+      {/* Portada: bloque Verde Pino, con una sola acción teja */}
+      <BrandBlock deep>
+        <div className="flex flex-col gap-6">
+          <Badge variant="sun" className="self-start">
+            {t("hero.badge")}
+          </Badge>
+          <h1 className="max-w-3xl text-4xl tracking-[-0.05em] md:text-5xl">
+            {t.rich("hero.title", { em: (chunks) => <em className="text-teja not-italic">{chunks}</em> })}
+          </h1>
           <p className="max-w-xl text-lg text-brand-muted md:text-xl">{t("hero.subtitle")}</p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <Button asChild size="lg">
-              <Link href="/build">{t("hero.cta")}</Link>
+              <Link href="/build">
+                {t("hero.cta")}
+                <ArrowRight aria-hidden="true" />
+              </Link>
             </Button>
-            <Link
-              href="/homes"
-              className="inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4"
-            >
-              {t("hero.secondary")}
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </Link>
+            <Button asChild size="lg" variant="outline-on-brand">
+              <Link href="/homes">{t("hero.secondary")}</Link>
+            </Button>
           </div>
           <ul className="flex flex-col gap-2 text-brand-muted sm:flex-row sm:flex-wrap sm:gap-x-8">
             {(["stages", "photos", "documents"] as const).map((point) => (
@@ -89,7 +95,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
+      </BrandBlock>
 
       {/* Los dos caminos */}
       <section aria-labelledby="paths-title" className="container-page flex flex-col gap-6 py-12 md:py-16">
@@ -99,10 +105,10 @@ export default async function HomePage() {
             <li key={key} className="flex">
               <Link
                 href={href}
-                className="flex flex-1 flex-col gap-3 rounded-2xl border-2 bg-card p-5 transition-colors hover:border-brand"
+                className="flex flex-1 flex-col gap-3 rounded-2xl border bg-card p-5 transition duration-200 hover:-translate-y-0.5 hover:border-brand hover:shadow-raised"
               >
                 <span className="flex items-center justify-between gap-3">
-                  <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent text-brand">
+                  <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent text-brand">
                     <Icon aria-hidden="true" className="size-6" />
                   </span>
                   <ArrowRight aria-hidden="true" className="size-5 text-brand" />
@@ -240,8 +246,8 @@ export default async function HomePage() {
       </section>
 
       {/* Llamada final */}
-      <section aria-labelledby="final-title" className="on-brand bg-brand text-brand-foreground">
-        <div className="container-page flex flex-col items-start gap-5 py-12 md:py-16">
+      <BrandBlock aria-labelledby="final-title" className="mb-8">
+        <div className="flex flex-col items-start gap-5">
           <h2 id="final-title" className="text-3xl md:text-4xl">
             {t("finalCta.title")}
           </h2>
@@ -267,7 +273,7 @@ export default async function HomePage() {
             <ArrowRight aria-hidden="true" className="size-5" />
           </Link>
         </div>
-      </section>
+      </BrandBlock>
     </>
   );
 }

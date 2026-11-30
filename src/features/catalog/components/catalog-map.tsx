@@ -48,7 +48,7 @@ export default function CatalogMap({
 
       const icon = L.divIcon({
         className: "",
-        html: '<span style="display:block;width:22px;height:22px;border-radius:9999px;background:#c2512f;border:3px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>',
+        html: '<span style="display:block;width:22px;height:22px;border-radius:9999px;background:#e96b3a;border:3px solid #ffffff;box-shadow:0 1px 4px rgba(0,0,0,.4)"></span>',
         iconSize: [22, 22],
         iconAnchor: [11, 11],
       });
@@ -65,7 +65,7 @@ export default function CatalogMap({
         const link = document.createElement("a");
         link.href = point.href;
         link.textContent = linkLabel;
-        link.style.cssText = "font-weight:700;color:#0e2749;text-decoration:underline";
+        link.style.cssText = "font-weight:700;color:#164b3a;text-decoration:underline";
         popup.append(title, subtitle, link);
 
         L.marker([point.latitude, point.longitude], { icon, title: point.title, keyboard: true })

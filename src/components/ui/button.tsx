@@ -5,26 +5,32 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Botón base (patrón shadcn/ui). El tamaño mínimo es 44px de alto en todas las variantes.
- * `default` es la acción principal y usa teja: solo debe haber uno por pantalla.
- * El texto puede pasar a dos líneas: en un celular angosto, un botón largo no debe empujar
- * la página hacia los lados.
+ * Botón base (patrón shadcn/ui, estilos del sistema de diseño). 44 px de alto como mínimo.
+ * `default` es la acción principal en Naranja Teja: solo una por pantalla, para el siguiente
+ * paso. El texto puede pasar a dos líneas: en un celular angosto, un botón largo no debe
+ * empujar la página hacia los lados.
  */
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-full text-center font-bold transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent text-center font-bold transition duration-150 ease-out hover:not-disabled:-translate-y-px disabled:pointer-events-none disabled:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
-        brand: "bg-brand text-brand-foreground hover:bg-brand/90",
-        outline: "border-2 border-brand bg-transparent text-brand hover:bg-accent",
-        "outline-on-brand": "border-2 border-white bg-transparent text-white hover:bg-white/10",
+        /** Principal: el siguiente paso. */
+        default: "bg-primary text-primary-foreground shadow-cta hover:bg-primary-hover",
+        /** Verde Pino: acción firme que no es el siguiente paso (enviar una solicitud). */
+        brand: "bg-brand text-brand-foreground hover:bg-brand-deep",
+        /** Secundario del sistema: superficie blanca con borde. */
+        outline: "border-border bg-card text-foreground hover:border-brand hover:text-brand",
+        /** Secundario sobre un bloque verde. */
+        "outline-on-brand": "border-white/25 bg-white/10 text-white hover:bg-white/15",
+        /** Terciario: fondo Cielo. */
+        tertiary: "bg-accent text-accent-foreground hover:bg-accent/70",
         ghost: "text-brand hover:bg-accent",
-        link: "min-h-11 rounded-md px-0 text-brand underline underline-offset-4 hover:text-primary",
+        link: "min-h-11 px-0 text-secondary underline underline-offset-4 hover:text-brand hover:not-disabled:translate-y-0",
       },
       size: {
-        default: "min-h-11 px-5 py-2 text-base [&_svg]:size-5",
-        lg: "min-h-13 px-7 py-2.5 text-lg leading-snug [&_svg]:size-5",
+        default: "min-h-11 px-[1.125rem] py-2 text-[0.9375rem] [&_svg]:size-[1.125rem]",
+        lg: "min-h-12 px-6 py-2.5 text-base leading-snug [&_svg]:size-5",
         icon: "size-11 [&_svg]:size-5",
       },
     },

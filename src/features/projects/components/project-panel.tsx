@@ -148,7 +148,7 @@ export function ProjectPanel({
                   aria-controls={`${id}-${key}-panel`}
                   onClick={() => setOpen(expanded ? null : key)}
                   className={cn(
-                    "flex min-h-12 flex-1 items-center gap-2.5 rounded-2xl border-2 bg-card px-3 py-2 text-left font-display text-sm font-semibold transition-colors hover:border-brand sm:text-base",
+                    "flex min-h-12 flex-1 items-center gap-2.5 rounded-xl border bg-card px-3 py-2 text-left font-display text-sm font-semibold transition-colors hover:border-brand sm:text-base",
                     expanded && "border-brand bg-accent",
                   )}
                 >
@@ -378,7 +378,10 @@ function ProjectRequestForm({ token, kind }: { token: string; kind: ProjectReque
       }}
     >
       {result && typeof result === "object" ? (
-        <p role="alert" className="rounded-xl bg-destructive/10 p-4 font-bold text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl border border-destructive/20 bg-destructive-soft p-4 font-bold text-destructive"
+        >
           {result.error}
         </p>
       ) : null}

@@ -91,7 +91,7 @@ export default async function WhyTrustUsPage() {
                 <li key={key} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
                   <span
                     aria-hidden="true"
-                    className="flex size-16 items-center justify-center rounded-full bg-accent font-display text-xl font-semibold text-brand"
+                    className="flex size-16 items-center justify-center rounded-xl bg-accent font-display text-xl font-semibold text-brand"
                   >
                     {initials}
                   </span>

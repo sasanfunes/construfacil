@@ -9,10 +9,10 @@ import { cn } from "@/lib/utils";
  */
 
 const control =
-  "min-h-12 w-full rounded-xl border-2 border-input bg-card px-4 text-base text-foreground placeholder:text-muted-foreground/80 focus-visible:border-brand aria-invalid:border-destructive disabled:opacity-60";
+  "min-h-11 w-full rounded-lg border border-input bg-card px-3 text-base text-foreground transition-colors placeholder:text-muted-foreground/80 focus-visible:border-brand aria-invalid:border-destructive disabled:opacity-60";
 
 export function Label({ className, ...props }: ComponentProps<"label">) {
-  return <label className={cn("text-base font-bold", className)} {...props} />;
+  return <label className={cn("text-[0.9375rem] font-bold", className)} {...props} />;
 }
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
@@ -31,7 +31,7 @@ export function Checkbox({ className, ...props }: Omit<ComponentProps<"input">, 
   return (
     <input
       type="checkbox"
-      className={cn("size-6 shrink-0 rounded accent-[var(--brand)]", className)}
+      className={cn("size-5 shrink-0 rounded-sm accent-[var(--brand)]", className)}
       {...props}
     />
   );

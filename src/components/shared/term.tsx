@@ -16,7 +16,7 @@ export function Term({ term, children }: { term: GlossaryTerm; children?: React.
       <button
         type="button"
         popoverTarget={id}
-        className="inline-flex items-baseline gap-1 font-bold underline decoration-primary decoration-dotted decoration-2 underline-offset-4"
+        className="inline-flex items-baseline gap-1 font-bold underline decoration-teja decoration-dotted decoration-2 underline-offset-4"
       >
         {children ?? t(`${term}.term`)}
         <CircleHelp aria-hidden="true" className="size-4 self-center" />

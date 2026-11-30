@@ -106,7 +106,7 @@ export function ClientProjectEmail({
       <Rows rows={rows} />
       <P>{t("project.nextSteps")}</P>
       <P>{t("project.estimateNote")}</P>
-      <P style={{ fontSize: 13, color: "#4a5873" }}>{t("project.privateLink")}</P>
+      <P style={{ fontSize: 13, color: "#5a6b64" }}>{t("project.privateLink")}</P>
       <P>{t("signature")}</P>
     </EmailLayout>
   );

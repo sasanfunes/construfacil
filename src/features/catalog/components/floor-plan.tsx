@@ -52,10 +52,10 @@ export function FloorPlan({ rooms, title }: { rooms: readonly FloorPlanRoom[]; t
                         height={r.h}
                         fill={
                           r.room === "carport" || r.room === "terrace" || r.room === "porch"
-                            ? "#f3ece1"
+                            ? "#f7f3e9"
                             : "#ffffff"
                         }
-                        stroke="#0e2749"
+                        stroke="#164b3a"
                         strokeWidth={0.08}
                       />
                       {big ? (
@@ -65,7 +65,7 @@ export function FloorPlan({ rooms, title }: { rooms: readonly FloorPlanRoom[]; t
                             y={r.y + r.h / 2 - fontSize * 0.2}
                             textAnchor="middle"
                             fontSize={fontSize}
-                            fill="#0e2749"
+                            fill="#164b3a"
                             fontWeight={700}
                           >
                             {t(`rooms.${r.room}`)}
@@ -75,7 +75,7 @@ export function FloorPlan({ rooms, title }: { rooms: readonly FloorPlanRoom[]; t
                             y={r.y + r.h / 2 + fontSize * 1.1}
                             textAnchor="middle"
                             fontSize={fontSize * 0.85}
-                            fill="#4a5873"
+                            fill="#5a6b64"
                           >
                             {t("plan.area", { value: formatNumber(r.areaM2, locale, 1) })}
                           </text>

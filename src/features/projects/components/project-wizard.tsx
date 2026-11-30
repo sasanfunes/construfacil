@@ -456,7 +456,7 @@ export function ProjectWizard({
           aria-label={t("progressLabel")}
         >
           <div
-            className="h-full rounded-full bg-primary transition-all"
+            className="h-full rounded-full bg-teja transition-all"
             style={{ width: `${((index + 1) / steps.length) * 100}%` }}
           />
         </div>
@@ -464,7 +464,7 @@ export function ProjectWizard({
 
       <div className="flex flex-col gap-2">
         {stage ? (
-          <p className="text-sm font-bold text-primary">
+          <p className="text-sm font-bold text-teja-ink">
             {t("stage.eyebrow", { number: BUILD_STAGES.indexOf(stage) + 1 })}
           </p>
         ) : null}
@@ -572,7 +572,7 @@ export function ProjectWizard({
                 {(["m2", "varas"] as const).map((unit) => (
                   <label
                     key={unit}
-                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:checked]:border-brand has-[:checked]:bg-accent"
+                    className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-4 font-semibold has-[:checked]:border-brand has-[:checked]:bg-accent"
                   >
                     <input
                       type="radio"
@@ -808,7 +808,7 @@ export function ProjectWizard({
                   {([1, 2] as const).map((value) => (
                     <label
                       key={value}
-                      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-5 font-bold has-[:checked]:border-brand has-[:checked]:bg-accent"
+                      className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-5 font-semibold has-[:checked]:border-brand has-[:checked]:bg-accent"
                     >
                       <input
                         type="radio"
@@ -871,7 +871,10 @@ export function ProjectWizard({
             </p>
           ) : null}
           {saveError ? (
-            <p role="alert" className="rounded-xl bg-destructive/10 p-4 font-bold text-destructive">
+            <p
+              role="alert"
+              className="rounded-xl border border-destructive/20 bg-destructive-soft p-4 font-bold text-destructive"
+            >
               {saveError}
             </p>
           ) : null}
@@ -922,7 +925,7 @@ export function ProjectWizard({
               {CONTACT_CHANNELS.map((channel) => (
                 <label
                   key={channel}
-                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border-2 px-4 font-bold has-[:checked]:border-brand has-[:checked]:bg-accent"
+                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border-2 px-4 font-semibold has-[:checked]:border-brand has-[:checked]:bg-accent"
                 >
                   <input
                     type="radio"
@@ -995,7 +998,10 @@ export function ProjectWizard({
       ) : null}
 
       {stepError ? (
-        <p role="alert" className="rounded-xl bg-destructive/10 p-4 font-bold text-destructive">
+        <p
+          role="alert"
+          className="rounded-xl border border-destructive/20 bg-destructive-soft p-4 font-bold text-destructive"
+        >
           {stepError}
         </p>
       ) : null}

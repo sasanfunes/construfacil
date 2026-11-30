@@ -94,7 +94,7 @@ export function RemittanceCalculator({ data, className }: { data: CalculatorData
           {(["build", "land", "home"] as const).map((option) => (
             <label
               key={option}
-              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-2 px-4 font-bold has-[:checked]:border-brand has-[:checked]:bg-accent"
+              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border-2 px-4 font-semibold has-[:checked]:border-brand has-[:checked]:bg-accent"
             >
               <input
                 type="radio"
@@ -143,7 +143,9 @@ export function RemittanceCalculator({ data, className }: { data: CalculatorData
               </p>
             </>
           ) : (
-            <p className="rounded-2xl bg-accent p-4">{t("result.tooLong")}</p>
+            <p className="rounded-xl border border-warning/20 bg-warning-soft p-4 text-warning">
+              {t("result.tooLong")}
+            </p>
           )
         ) : outcome.plan ? (
           <>
@@ -166,7 +168,9 @@ export function RemittanceCalculator({ data, className }: { data: CalculatorData
             </Button>
           </>
         ) : (
-          <p className="rounded-2xl bg-accent p-4">{t("result.tooLong")}</p>
+          <p className="rounded-xl border border-warning/20 bg-warning-soft p-4 text-warning">
+            {t("result.tooLong")}
+          </p>
         )}
         <p className="border-t pt-4 text-sm text-muted-foreground">{t("disclaimer")}</p>
       </div>

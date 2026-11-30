@@ -56,7 +56,7 @@ export function HomeCard({
 }) {
   const t = useTranslations("catalog");
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition duration-200 hover:border-brand hover:shadow-raised">
       <HouseIllustration
         seed={home.slug}
         floors={home.floors}
@@ -110,7 +110,7 @@ export function ModelCard({
 }) {
   const t = useTranslations("catalog");
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition-shadow hover:shadow-lg">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border bg-card transition duration-200 hover:border-brand hover:shadow-raised">
       <HouseIllustration
         seed={model.slug}
         floors={model.floors}

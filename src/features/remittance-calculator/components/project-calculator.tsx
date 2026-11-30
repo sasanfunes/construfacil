@@ -62,7 +62,9 @@ export function ProjectCalculator({
         {result ? (
           <BuildPlanResult plan={result} noPause={noPause} stageNames={stageNames} />
         ) : (
-          <p className="rounded-2xl bg-accent p-4">{t("result.tooLong")}</p>
+          <p className="rounded-xl border border-warning/20 bg-warning-soft p-4 text-warning">
+            {t("result.tooLong")}
+          </p>
         )}
         <p className="border-t pt-4 text-sm text-muted-foreground">{t("disclaimer")}</p>
       </div>

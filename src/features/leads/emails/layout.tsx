@@ -2,15 +2,16 @@ import type { CSSProperties, ReactNode } from "react";
 
 /**
  * Piezas de correo. Los clientes de correo no entienden CSS moderno: todo va en línea,
- * con tablas para el ancho y los colores de la paleta B1 escritos tal cual.
+ * con tablas para el ancho y los colores del sistema de diseño escritos tal cual. El botón
+ * usa la teja oscura (#c65027): con texto blanco cumple AA.
  */
 export const EMAIL_COLORS = {
-  ivory: "#fbf7f1",
-  night: "#0e2749",
-  tile: "#c2512f",
-  ink: "#0b1e3b",
-  muted: "#4a5873",
-  border: "#e8dfd0",
+  canvas: "#fbfaf6",
+  pine: "#164b3a",
+  teja: "#c65027",
+  ink: "#15332a",
+  muted: "#5a6b64",
+  border: "#dce4df",
   white: "#ffffff",
 } as const;
 
@@ -39,14 +40,14 @@ export function EmailLayout({
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
-      <body style={{ margin: 0, padding: 0, backgroundColor: EMAIL_COLORS.ivory, fontFamily: font }}>
+      <body style={{ margin: 0, padding: 0, backgroundColor: EMAIL_COLORS.canvas, fontFamily: font }}>
         <div style={{ display: "none", maxHeight: 0, overflow: "hidden" }}>{preview}</div>
         <table
           role="presentation"
           width="100%"
           cellPadding={0}
           cellSpacing={0}
-          style={{ backgroundColor: EMAIL_COLORS.ivory }}
+          style={{ backgroundColor: EMAIL_COLORS.canvas }}
         >
           <tbody>
             <tr>
@@ -62,7 +63,7 @@ export function EmailLayout({
                     <tr>
                       <td
                         style={{
-                          backgroundColor: EMAIL_COLORS.night,
+                          backgroundColor: EMAIL_COLORS.pine,
                           padding: "18px 24px",
                           borderRadius: "16px 16px 0 0",
                         }}
@@ -117,7 +118,7 @@ export function P({ children, style }: { children: ReactNode; style?: CSSPropert
 }
 
 export function H({ children }: { children: ReactNode }) {
-  return <h2 style={{ margin: "8px 0 12px", fontSize: 18, color: EMAIL_COLORS.night }}>{children}</h2>;
+  return <h2 style={{ margin: "8px 0 12px", fontSize: 18, color: EMAIL_COLORS.pine }}>{children}</h2>;
 }
 
 /** Botón principal (teja). Un enlace con aspecto de botón: funciona en todos los clientes. */
@@ -128,7 +129,7 @@ export function ButtonLink({ href, children }: { href: string; children: ReactNo
         href={href}
         style={{
           display: "inline-block",
-          backgroundColor: EMAIL_COLORS.tile,
+          backgroundColor: EMAIL_COLORS.teja,
           color: EMAIL_COLORS.white,
           padding: "12px 24px",
           borderRadius: 999,

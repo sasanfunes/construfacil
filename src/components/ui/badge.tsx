@@ -3,16 +3,19 @@ import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
+/** Etiquetas e indicadores del sistema: píldoras con fondo suave y texto en negrita. */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold whitespace-nowrap",
+  "inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs leading-4 font-bold tracking-[0.03em] whitespace-nowrap",
   {
     variants: {
       variant: {
         neutral: "bg-muted text-muted-foreground",
         brand: "bg-brand text-brand-foreground",
         accent: "bg-accent text-accent-foreground",
-        success: "bg-[#e3f1e8] text-success",
-        warning: "bg-[#fbeadf] text-[#8a3a1f]",
+        sun: "bg-sun text-brand-deep",
+        success: "bg-success-soft text-success",
+        warning: "bg-warning-soft text-warning",
+        info: "bg-info-soft text-info",
         outline: "border border-input text-foreground",
       },
     },

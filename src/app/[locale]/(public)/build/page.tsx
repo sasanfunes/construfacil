@@ -1,5 +1,4 @@
 import {
-  ArrowRight,
   Check,
   ClipboardCheck,
   HardHat,
@@ -14,6 +13,8 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { SectionTitle } from "@/components/shared/page-intro";
 import { Term } from "@/components/shared/term";
 import { whatsappHref } from "@/components/shared/whatsapp";
+import { BrandBlock } from "@/components/shared/brand-block";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { activeModels, projectRulesFrom } from "@/features/catalog/catalog";
 import { ModelCard } from "@/features/catalog/components/cards";
@@ -56,23 +57,21 @@ export default async function BuildPage() {
 
   return (
     <>
-      {/* Presentación: azul noche, con una sola acción teja */}
-      <section className="on-brand bg-brand text-brand-foreground">
-        <div className="container-page flex flex-col gap-6 py-12 md:py-16">
-          <p className="font-bold text-brand-muted">{t("eyebrow")}</p>
+      {/* Presentación: bloque Verde Pino, con una sola acción teja */}
+      <BrandBlock deep>
+        <div className="flex flex-col gap-6">
+          <Badge variant="sun" className="self-start">
+            {t("eyebrow")}
+          </Badge>
           <h1 className="max-w-3xl text-4xl md:text-5xl">{t("title")}</h1>
           <p className="max-w-2xl text-lg text-brand-muted md:text-xl">{t("lead")}</p>
           <div className="flex flex-wrap items-center gap-4">
             <Button asChild size="lg">
               <Link href="/build/new">{t("cta")}</Link>
             </Button>
-            <a
-              href="#como-pagas"
-              className="inline-flex min-h-11 items-center gap-2 font-bold underline underline-offset-4"
-            >
-              {t("secondary")}
-              <ArrowRight aria-hidden="true" className="size-5" />
-            </a>
+            <Button asChild size="lg" variant="outline-on-brand">
+              <a href="#como-pagas">{t("secondary")}</a>
+            </Button>
           </div>
           <ul className="flex flex-col gap-2 text-brand-muted sm:flex-row sm:flex-wrap sm:gap-x-8">
             {(["free", "price", "change"] as const).map((point) => (
@@ -83,7 +82,7 @@ export default async function BuildPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </BrandBlock>
 
       {/* Expertos que guían */}
       <section aria-labelledby="experts-title" className="container-page flex flex-col gap-6 py-12 md:py-16">
@@ -94,7 +93,7 @@ export default async function BuildPage() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {EXPERTS.map(({ key, icon: Icon }) => (
             <li key={key} className="flex flex-col gap-3 rounded-2xl border bg-card p-5">
-              <span className="inline-flex size-12 items-center justify-center rounded-full bg-accent text-brand">
+              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-accent text-brand">
                 <Icon aria-hidden="true" className="size-6" />
               </span>
               <h3 className="text-xl">{t(`experts.items.${key}.title`)}</h3>
@@ -138,7 +137,7 @@ export default async function BuildPage() {
                   : "flex flex-col gap-2 rounded-2xl border bg-card p-5"
               }
             >
-              <span className="text-sm font-bold text-primary">{index === 0 ? "0" : index}</span>
+              <span className="text-sm font-bold text-teja-ink">{index === 0 ? "0" : index}</span>
               <h3 className="text-lg">
                 {stage === "grey_work" ? (
                   <Term term="obraGris">{tp(`stages.${stage}.name`)}</Term>
@@ -190,8 +189,8 @@ export default async function BuildPage() {
       </section>
 
       {/* Cierre */}
-      <section aria-labelledby="final-title" className="on-brand bg-brand text-brand-foreground">
-        <div className="container-page flex flex-col items-start gap-5 py-12 md:py-16">
+      <BrandBlock aria-labelledby="final-title" className="mb-8">
+        <div className="flex flex-col items-start gap-5">
           <h2 id="final-title" className="text-3xl md:text-4xl">
             {t("finalTitle")}
           </h2>
@@ -210,7 +209,7 @@ export default async function BuildPage() {
             ) : null}
           </div>
         </div>
-      </section>
+      </BrandBlock>
     </>
   );
 }

@@ -33,7 +33,7 @@ export function SectionTitle({
   className?: string;
 }) {
   return (
-    <h2 id={id} className={cn("text-2xl md:text-3xl", className)}>
+    <h2 id={id} className={cn("text-2xl md:text-4xl", className)}>
       {children}
     </h2>
   );

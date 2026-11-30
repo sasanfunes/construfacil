@@ -27,7 +27,7 @@ export function Price({
     <span className={cn("flex flex-col", className)}>
       <span
         className={cn(
-          "font-display font-semibold tracking-tight tabular-nums",
+          "font-display font-bold tracking-tight tabular-nums",
           size === "lg" ? "text-3xl md:text-4xl" : size === "md" ? "text-2xl" : "text-xl",
         )}
       >

@@ -19,8 +19,11 @@ export async function LegalDocument({ doc, locale }: { doc: LegalDoc; locale: Ap
   return (
     <>
       <PageIntro title={t(`${doc}.title`)} intro={t(`${doc}.intro`)}>
-        <p role="note" className="flex max-w-3xl items-start gap-3 rounded-2xl bg-accent p-4 font-bold">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+        <p
+          role="note"
+          className="flex max-w-3xl items-start gap-3 rounded-xl border border-warning/20 bg-warning-soft p-4 font-bold text-warning"
+        >
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           {t("draftBanner")}
         </p>
         <p className="text-sm text-muted-foreground">

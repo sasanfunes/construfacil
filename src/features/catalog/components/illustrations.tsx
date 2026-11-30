@@ -4,10 +4,10 @@
  * Cada casa tiene su variante, elegida de forma estable a partir del slug.
  */
 
-const WALLS = ["#f1e6d8", "#e9d6c1", "#dde5ee", "#efe3cf", "#e4ddd2"] as const;
-const ROOFS = ["#c2512f", "#0e2749", "#8c5a44"] as const;
-const GREEN = "#6f8f5e";
-const INK = "#0e2749";
+const WALLS = ["#f7f3e9", "#efe3cf", "#dcece6", "#f3e8d6", "#e5ece8"] as const;
+const ROOFS = ["#e96b3a", "#164b3a", "#9f3d27"] as const;
+const GREEN = "#2e725a";
+const INK = "#0b3328";
 
 function hash(text: string): number {
   let h = 2166136261;
@@ -47,8 +47,8 @@ export function HouseIllustration({
       className={className}
     >
       {title ? <title>{title}</title> : null}
-      <rect width="320" height="200" fill="#f3ece1" />
-      <circle cx={262} cy={42} r={18} fill="#f6d9a8" />
+      <rect width="320" height="200" fill="#f7f3e9" />
+      <circle cx={262} cy={42} r={18} fill="#f2b84b" />
       <path
         d={`M0 ${groundY - 30} Q 80 ${groundY - 70} 160 ${groundY - 34} T 320 ${groundY - 40} V 200 H 0 Z`}
         fill="#e7ddcc"
@@ -96,7 +96,7 @@ export function HouseIllustration({
 
       {/* Puerta */}
       <rect x={bodyX + bodyW / 2 - 14} y={groundY - 44} width={28} height={44} fill={INK} />
-      <circle cx={bodyX + bodyW / 2 + 8} cy={groundY - 22} r={2} fill="#f6d9a8" />
+      <circle cx={bodyX + bodyW / 2 + 8} cy={groundY - 22} r={2} fill="#f2b84b" />
       {/* Ventanas de abajo */}
       {[bodyX + 22, bodyX + bodyW - 58].map((x) => (
         <g key={x}>
@@ -150,7 +150,7 @@ export function LotIllustration({
       className={className}
     >
       {title ? <title>{title}</title> : null}
-      <rect width="320" height="200" fill="#f3ece1" />
+      <rect width="320" height="200" fill="#f7f3e9" />
       <path d="M0 110 Q 70 50 140 96 T 320 84 V 200 H 0 Z" fill={hill} />
       <path
         d={`M0 ${groundY} Q 160 ${groundY - 10 - slope * 6} 320 ${groundY - slope * 12} V 200 H 0 Z`}
@@ -170,7 +170,7 @@ export function LotIllustration({
         [228, 132],
         [96, 132],
       ].map(([x, y]) => (
-        <rect key={`${x}-${y}`} x={(x ?? 0) - 2} y={(y ?? 0) - 14} width={4} height={14} fill="#c2512f" />
+        <rect key={`${x}-${y}`} x={(x ?? 0) - 2} y={(y ?? 0) - 14} width={4} height={14} fill="#e96b3a" />
       ))}
       {/* Árboles */}
       <circle cx={36} cy={130} r={20} fill={GREEN} />
