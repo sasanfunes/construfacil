@@ -2,6 +2,28 @@
 
 Una entrada por decisión, la más reciente arriba. Si una decisión cambia, se agrega una entrada nueva que la reemplaza; no se borra la anterior.
 
+## 30 nov 2026 — Sistema de diseño de marca v1.0
+
+Pedido por el dueño del producto: cambiar todo el sitio al sistema de diseño que entregó (export de Figma Make). Reemplaza la paleta B1 "Teja" y las fuentes Lexend + Atkinson del 24 nov.
+
+| Tema       | Decisión                                                                                                                                                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paleta     | Verde Pino (principal), Naranja Teja (acento), Crema Hogar (fondo), Sol Catracho (apoyo), Bosque Profundo (texto), Hoja (secundario), Cielo (info suave), Arcilla (error). Regla 60 / 30 / 10. |
+| Tipografía | Sora para títulos y Outfit para texto, servidas desde el dominio (variables, latín).                                                                                                           |
+| Formas     | Botones y campos de 8 px, tarjetas de 16 px, bloques de 24 px. Cuatro niveles de sombra. Íconos de trazo 1.8.                                                                                  |
+| Logo       | Techo + punto teja y "ConstruFacil". Componente SVG en línea; la frase "Tu casa en Honduras, desde aquí." va como texto (se traduce). Ícono del sitio: el ícono de app del sistema.            |
+| Moneda     | "US$ 12,450": código, espacio y valor, como pide el sistema. Sin decimales cuando el monto es cerrado (ya era así).                                                                            |
+
+**Ajustes para cumplir AA** (el sistema exige WCAG 2.2 AA, y algunos de sus colores no lo cumplen tal cual):
+
+- Naranja Teja #e96b3a con texto blanco da 3.2:1. Los botones usan la teja oscura del mismo sistema (#c65027, 4.6:1). El naranja de marca queda para detalles sin texto, para el logo y para texto grande sobre verde.
+- El texto teja pequeño sobre crema usa #b4471f (5.2:1).
+- El gris secundario #687b74 da 4.3:1 sobre el lienzo. Se usa #5a6b64 (5.4:1).
+- El borde de los campos (#dce4df en el sistema) no llega a 3:1. Se usa #7c8f87.
+- El anillo de foco amarillo no se ve sobre crema (1.7:1). Lleva una línea interior en Bosque Profundo. Sobre verde va solo el amarillo (5.6:1).
+
+**Fuera de alcance por ahora:** el modo oscuro que trae el sistema. El sitio no tenía modo oscuro; se agrega si el dueño lo pide.
+
 ## 25 nov 2026 — Construir con proyectos
 
 Cambio pedido por el dueño del producto después de revisar la Fase 1.

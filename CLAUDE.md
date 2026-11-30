@@ -54,13 +54,18 @@ Esta versión no es la que conoces. Antes de usar una API de Next, lee su guía 
 
 ## Diseño
 
-- Paleta **B1 "Teja"**, repartida 60/30/10. Los tokens están en `src/app/globals.css`:
-  - 60 % `background` (marfil): fondo de las páginas.
-  - 30 % `brand` (azul noche): bloques grandes como hero, bandas y pie.
-  - 10 % `primary` (teja): lo que se toca. **Un solo botón teja por pantalla.**
-- Sobre un bloque azul noche se pone la clase `on-brand` (ajusta el anillo de foco) y el texto secundario usa `text-brand-muted`.
-- Títulos en Lexend (`font-display`), texto en Atkinson Hyperlegible (`font-sans`). Se sirven desde `src/app/fonts/`, sin Google.
-- Formas redondeadas: tarjetas `rounded-2xl`, botones `rounded-full`.
+- **Sistema de diseño de marca v1.0** (resumen y logos en `docs/sistema-de-diseno.md` y `docs/marca/`). Regla 60/30/10, tokens en `src/app/globals.css`:
+  - 60 % crema: `background` (lienzo) y `muted` (Crema Hogar) para superficies suaves.
+  - 30 % `brand` (Verde Pino) y `brand-deep` (Bosque Profundo): portadas, bandas y pie. Los bloques grandes usan `BrandBlock`.
+  - 10 % `primary` (Naranja Teja): el siguiente paso. **Un solo botón teja por pantalla.**
+  - `teja` es el naranja de marca para detalles sin texto (barras, puntos); para texto teja sobre crema, `text-teja-ink`. Con texto blanco el naranja de marca no llega a AA: por eso `primary` es la teja oscura.
+  - `sun` (Sol Catracho): foco y etiquetas destacadas. `accent` (Cielo): selección y realces suaves. Avisos con `warning-soft`, `info-soft`, `success-soft` y `destructive-soft`.
+- Sobre un bloque verde se pone la clase `on-brand` (ajusta el anillo de foco) y el texto secundario usa `text-brand-muted`.
+- Títulos en Sora (`font-display`, 700), texto en Outfit (`font-sans`, 16/26). Se sirven desde `src/app/fonts/`, sin Google.
+- Radios: botones y campos `rounded-lg` (8 px), tarjetas `rounded-2xl` (16 px), bloques grandes `rounded-3xl`, etiquetas `rounded-full`. Sombras `shadow-card`, `shadow-raised`, `shadow-overlay`.
+- Foco: anillo Sol Catracho de 3 px con línea interior oscura (en `globals.css`; no se quita).
+- El logo es `<Logo />` (`src/components/shared/logo.tsx`), un SVG en línea: no hay archivos sueltos en `/public`.
+- Montos en dólares como "US$ 12,450" (`formatUsd`).
 - Mobile-first. Controles de 44 px de alto como mínimo. Contraste AA.
 - Precios en USD con el equivalente aproximado en lempiras (`src/lib/money`).
 - Cada pantalla diseña sus estados vacío, de carga y de error.
