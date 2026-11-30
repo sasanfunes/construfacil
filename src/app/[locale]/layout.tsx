@@ -3,7 +3,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 
-import { atkinson, lexend } from "@/app/fonts";
+import { outfit, sora } from "@/app/fonts";
 import { routing } from "@/i18n/routing";
 import { siteConfig } from "@/lib/site";
 
@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0e2749",
+  themeColor: "#164b3a",
   width: "device-width",
   initialScale: 1,
 };
@@ -42,7 +42,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
   const { common, forms } = await getMessages();
 
   return (
-    <html lang={locale} className={`${atkinson.variable} ${lexend.variable} h-full antialiased`}>
+    <html lang={locale} className={`${outfit.variable} ${sora.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <a
           href="#contenido"
