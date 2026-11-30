@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { cacheLife } from "next/cache";
 
+import { Logo } from "@/components/shared/logo";
 import { Link } from "@/i18n/navigation";
 import { buildWhatsAppUrl, formatWhatsAppNumber, siteConfig } from "@/lib/site";
 
@@ -53,7 +54,7 @@ export async function SiteFooter() {
     <footer className="on-brand mt-auto bg-brand text-brand-foreground">
       <div className="container-page grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div className="flex flex-col gap-3">
-          <p className="font-display text-2xl font-semibold tracking-tight">{t("brand")}</p>
+          <Logo tone="inverse" label={t("brand")} className="h-10 self-start" />
           <p className="max-w-prose text-brand-muted">{t("footer.tagline")}</p>
           <div className="flex flex-col gap-1">
             <p className="font-bold">{t("footer.hoursTitle")}</p>

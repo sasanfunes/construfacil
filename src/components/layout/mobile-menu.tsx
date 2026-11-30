@@ -27,13 +27,13 @@ export function MobileMenu({
 
   return (
     <details ref={ref} className="group lg:hidden">
-      <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-full text-brand hover:bg-accent [&::-webkit-details-marker]:hidden">
+      <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-lg text-brand hover:bg-accent [&::-webkit-details-marker]:hidden">
         <Menu aria-hidden="true" className="size-6 group-open:hidden" />
         <X aria-hidden="true" className="hidden size-6 group-open:block" />
         <span className="sr-only group-open:hidden">{openLabel}</span>
         <span className="sr-only hidden group-open:inline">{closeLabel}</span>
       </summary>
-      <div className="absolute inset-x-0 top-full z-30 border-b bg-background shadow-lg">{children}</div>
+      <div className="absolute inset-x-0 top-full z-30 border-b bg-muted shadow-raised">{children}</div>
     </details>
   );
 }

@@ -1,10 +1,12 @@
 import { getTranslations } from "next-intl/server";
 
+import { Logo } from "@/components/shared/logo";
 import { Link } from "@/i18n/navigation";
 
 import { LocaleSwitcher } from "./locale-switcher";
 import { MobileMenu } from "./mobile-menu";
 import { NAV_ITEMS } from "./nav-items";
+import { NavLink } from "./nav-link";
 
 export async function SiteHeader() {
   const t = await getTranslations("common");
@@ -12,26 +14,23 @@ export async function SiteHeader() {
   const links = NAV_ITEMS.map(({ href, key }) => ({ href, label: t(`nav.${key}`) }));
 
   return (
-    <header className="relative z-30 border-b bg-background">
-      <div className="container-page flex min-h-16 items-center justify-between gap-3">
+    <header className="relative z-30 border-b bg-muted">
+      <div className="container-page flex min-h-[4.5rem] items-center justify-between gap-3">
         <Link
           href="/"
           aria-label={t("header.homeLabel")}
-          className="inline-flex min-h-11 items-center font-display text-xl font-semibold tracking-tight text-brand"
+          className="inline-flex min-h-11 shrink-0 items-center rounded-lg"
         >
-          {t("brand")}
+          <Logo className="h-7 sm:h-8" />
         </Link>
 
         <nav aria-label={t("header.mainNav")} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {links.map((link) => (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3 font-bold text-foreground hover:bg-accent"
-                >
+                <NavLink href={link.href} variant="bar">
                   {link.label}
-                </Link>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -50,12 +49,9 @@ export async function SiteHeader() {
               <ul className="flex flex-col">
                 {links.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="flex min-h-12 items-center rounded-xl px-3 text-lg font-bold hover:bg-accent"
-                    >
+                    <NavLink href={link.href} variant="menu">
                       {link.label}
-                    </Link>
+                    </NavLink>
                   </li>
                 ))}
               </ul>
