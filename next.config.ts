@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    /*
+     * Sin caché de Turbopack entre compilaciones de producción. Desde Next 16.3 viene activa y
+     * Vercel guarda `.next/cache` entre despliegues; dos veces una compilación reutilizó una
+     * versión vieja de globals.css (colores y fuentes anteriores) con los componentes nuevos.
+     * Compilar desde cero tarda unos segundos más y siempre sale de los archivos actuales.
+     */
+    turbopackFileSystemCacheForBuild: false,
+  },
   turbopack: {
     rules: {
       "*.css": {
