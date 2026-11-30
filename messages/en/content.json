@@ -94,7 +94,7 @@
     },
     "paymentsTitle": "Stage payments",
     "paymentsBody": "You never prepay the whole build. You make a down payment when you sign and then one payment per stage, only once you see the previous one finished.",
-    "paymentsExample": "Example with a $45,000 home and a 20% down payment: you pay $9,000 when you sign. When you see the permits done, you pay for the foundation. When you see the foundation finished, you pay for the walls. And so on until handover.",
+    "paymentsExample": "Example with a US$ 45,000 home and a 20% down payment: you pay US$ 9,000 when you sign. When you see the permits done, you pay for the foundation. When you see the foundation finished, you pay for the walls. And so on until handover.",
     "contractTitle": "Everything in writing",
     "contractBody": "The contract states the final price, what each stage includes, how long it takes, what happens if there's a delay and which guarantees you have. We send it to you before signing so you can review it calmly.",
     "guaranteesTitle": "Guarantees",

@@ -68,7 +68,7 @@ test.describe("catálogo", () => {
   test("la ficha de una casa muestra precio en dólares y lempiras, plano y documentos", async ({ page }) => {
     await page.goto("/casas/casa-copan-choloma");
     await expect(visibleHeading(page)).toBeVisible();
-    await expect(page.getByText(/^\$[\d,]+$/).first()).toBeVisible();
+    await expect(page.getByText(/^US\$\s[\d,]+$/).first()).toBeVisible();
     await expect(page.getByText(/L [\d,]+/).first()).toBeVisible();
     await expect(page.getByRole("heading", { name: "Plano" })).toBeVisible();
     await expect(

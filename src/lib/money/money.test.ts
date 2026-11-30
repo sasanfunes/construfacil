@@ -2,21 +2,24 @@ import { describe, expect, it } from "vitest";
 
 import { dollarsToCents, formatHnlApprox, formatUsd, roundHnlForDisplay, usdCentsToHnl } from "./index";
 
+/** "US$ 48,500" con espacio de no separación, como lo escribe formatUsd. */
+const usd = (amount: string) => `US$\u00a0${amount}`;
+
 describe("formatUsd", () => {
   it("escribe dólares cerrados sin decimales y con coma de miles, en ambos idiomas", () => {
-    expect(formatUsd(4_850_000, "es")).toBe("$48,500");
-    expect(formatUsd(4_850_000, "en")).toBe("$48,500");
-    expect(formatUsd(120_000, "es")).toBe("$1,200");
+    expect(formatUsd(4_850_000, "es")).toBe(usd("48,500"));
+    expect(formatUsd(4_850_000, "en")).toBe(usd("48,500"));
+    expect(formatUsd(120_000, "es")).toBe(usd("1,200"));
   });
 
   it("muestra los centavos cuando existen", () => {
-    expect(formatUsd(123_450, "es")).toBe("$1,234.50");
-    expect(formatUsd(99, "en")).toBe("$0.99");
+    expect(formatUsd(123_450, "es")).toBe(usd("1,234.50"));
+    expect(formatUsd(99, "en")).toBe(usd("0.99"));
   });
 
   it("maneja cero y negativos (reembolsos)", () => {
-    expect(formatUsd(0)).toBe("$0");
-    expect(formatUsd(-50_000)).toBe("-$500");
+    expect(formatUsd(0)).toBe(usd("0"));
+    expect(formatUsd(-50_000)).toBe(`-${usd("500")}`);
   });
 
   it("rechaza montos que no son centavos enteros", () => {

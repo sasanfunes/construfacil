@@ -19,7 +19,11 @@ export function dollarsToCents(dollars: number): number {
   return Math.round(dollars * 100);
 }
 
-/** "$48,500" o "$1,234.50". Sin decimales cuando el monto es de dólares cerrados. */
+/**
+ * "US$ 48,500" o "US$ 1,234.50" (sistema de diseño: código, espacio y valor; así no se
+ * confunde con lempiras). Sin decimales cuando el monto es de dólares cerrados. El espacio
+ * es de no separación, para que el código no quede solo al final de una línea.
+ */
 export function formatUsd(cents: number, locale: AppLocale = "es"): string {
   assertCents(cents);
   const hasCents = cents % 100 !== 0;
@@ -27,7 +31,7 @@ export function formatUsd(cents: number, locale: AppLocale = "es"): string {
     minimumFractionDigits: hasCents ? 2 : 0,
     maximumFractionDigits: hasCents ? 2 : 0,
   }).format(Math.abs(cents) / 100);
-  return `${cents < 0 ? "-" : ""}$${formatted}`;
+  return `${cents < 0 ? "-" : ""}US$ ${formatted}`;
 }
 
 /** Convierte centavos de dólar a lempiras enteros con la tasa de referencia. */
